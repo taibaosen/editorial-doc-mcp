@@ -1,0 +1,17 @@
+# Editorial Doc MCP
+
+> Publication-grade Chinese/English 300 DPI charts, 16:9 widescreen editorial PPTX decks, executive DOCX reports, and live-formula XLSX workbooks via Python MCP Server and a zero-login browser studio.
+
+- Live Free Web Studio: https://taibaosen.github.io/editorial-doc-mcp/
+- GitHub Repository (MIT): https://github.com/taibaosen/editorial-doc-mcp
+- Install via pip: `pip install git+https://github.com/taibaosen/editorial-doc-mcp.git`
+- Companion EHS Year-End Tool: https://taibaosen.github.io/ehs-yearend-studio/
+- Companion 2026 China Year-End Bonus Tax Optimizer: https://taibaosen.github.io/yearend-bonus-tax-optimizer/
+- 2026 Year-End Pro Deliverable Pack & Sponsorship (Afdian): https://ifdian.net/a/taibaosen
+
+## MCP Tools
+- `render_editorial_chart`: Render 300 DPI PNG charts (`hbar`, `bar`, `line`, `area`, `donut`) with cross-platform CJK font auto-detection.
+- `generate_editorial_pptx`: Generate 16:9 widescreen modern editorial PowerPoint decks.
+- `generate_executive_docx`: Generate executive Word reports with three-line tables and embedded 300 DPI figures.
+- `generate_formula_xlsx`: Generate multi-sheet styled Excel workbooks with live `=SUM()` formulas and native charts.
+- `generate_yearend_suite`: Single-source JSON-to-4-format generator (PPTX + DOCX + XLSX + PNG).

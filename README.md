@@ -2,6 +2,7 @@
 
 **Publication-grade Chinese/English 300 DPI charts, 16:9 widescreen PowerPoint decks, executive Word reports, and formula-driven Excel workbooks via MCP & CLI — zero garbled CJK, zero purple AI-slop.**
 
+[![CI](https://github.com/taibaosen/editorial-doc-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/taibaosen/editorial-doc-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-141413.svg)](LICENSE)
 [![Live Web Studio](https://img.shields.io/badge/Live%20Web%20Studio-Try%20Free-C2410C.svg)](https://taibaosen.github.io/editorial-doc-mcp/)
 [![Sponsor on Afdian](https://img.shields.io/badge/Pro%20Pack%20%26%20Sponsor-%E7%88%B1%E5%8F%91%E7%94%B5-946CE6.svg)](https://ifdian.net/a/taibaosen)

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taibaosen.github.io/editorial-doc-mcp/sitemap.xml
