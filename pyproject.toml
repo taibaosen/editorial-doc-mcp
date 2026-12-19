@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "editorial-doc-mcp"
+version = "1.0.0"
+description = "Publication-grade Chinese/English editorial charts (300 DPI), 16:9 widescreen PPTX decks, executive DOCX reports, and formula-driven XLSX workbooks via MCP & CLI — zero garbled CJK, zero AI-slop purple gradients."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "taibaosen", url = "https://github.com/taibaosen" }
+]
+keywords = ["mcp", "mcp-server", "pptx", "docx", "xlsx", "matplotlib", "chinese", "editorial", "data-visualization", "year-end-report"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+  "matplotlib>=3.8.0",
+  "python-pptx>=1.0.0",
+  "python-docx>=1.1.0",
+  "openpyxl>=3.1.2",
+  "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+fastmcp = ["mcp>=1.2.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://taibaosen.github.io/editorial-doc-mcp/"
+Repository = "https://github.com/taibaosen/editorial-doc-mcp"
+Issues = "https://github.com/taibaosen/editorial-doc-mcp/issues"
+Sponsor = "https://ifdian.net/a/taibaosen"
+
+[project.scripts]
+editorial-doc-mcp = "editorial_doc_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/editorial_doc_mcp"]

@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Doc Studio — 2026 零 AI 味中文出版级年终汇报与图表工作台</title>
+  <meta name="description" content="免费在线生成 300 DPI 杂志级数据图表 PNG、16:9 现代编辑部风 PPTX 与动态公式 Excel；开源 MCP Server 一键接入 Claude Code / Cursor / Antigravity。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <style>
+    :root {
+      --canvas: #FAF9F5;
+      --surface: #F5F4ED;
+      --surface-strong: #E8E6DC;
+      --ink: #141413;
+      --muted: #5E5D59;
+      --subtle: #87867F;
+      --hairline: #DEDCD1;
+      --hairline-strong: #C2C0B6;
+      --accent: #C2410C;
+      --accent-hover: #9A3412;
+      --accent-soft: #FDECE4;
+      --dark-band: #141413;
+      --on-dark: #FAF9F5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .brand-mark span {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      font-family: var(--font-sans);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+    .btn-primary:hover { background: #2D2D2A; }
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-oat {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+    .btn-oat:hover { background: var(--surface-strong); border-color: var(--hairline-strong); }
+    .btn-sm { padding: 6px 13px; font-size: 12.5px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.4vw, 41px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .hero-meta strong { color: var(--ink); font-weight: 600; }
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      padding: 12px;
+    }
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+
+    /* Section Headings */
+    section { padding: 64px 0; border-bottom: 1px solid var(--hairline); }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .section-sub { color: var(--muted); margin: 8px 0 0; font-size: 15px; max-width: 640px; }
+
+    /* Presets bar */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+
+    /* Workbench layout */
+    .workbench {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .panel-title {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Data rows */
+    .data-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .data-row {
+      display: grid;
+      grid-template-columns: 1fr 86px 52px 30px;
+      gap: 6px;
+      align-items: center;
+    }
+    .data-row input[type="text"], .data-row input[type="number"] {
+      padding: 6px 8px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .hi-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .row-del {
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--subtle);
+      border-radius: 6px;
+      height: 30px;
+      cursor: pointer;
+    }
+    .row-del:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Preview Area */
+    .preview-stack { display: flex; flex-direction: column; gap: 20px; }
+    .canvas-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .canvas-frame canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      margin-top: 16px;
+      align-items: center;
+    }
+    .status-msg {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    /* Slide KPI preview strip */
+    .kpi-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .kpi-cell {
+      padding: 18px 16px;
+      border-right: 1px solid var(--hairline);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-cell:first-child .kpi-val { color: var(--accent); }
+    .kpi-note { font-size: 12px; color: var(--subtle); margin-top: 4px; }
+
+    /* MCP & Code Block */
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    pre {
+      margin: 0;
+      padding: 18px 20px;
+      background: #1B1B19;
+      color: #F5F4ED;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+    .demo-img-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .demo-img-card img { width: 100%; border-radius: 6px; display: block; }
+
+    /* Pro / Commercial Band */
+    .pro-band {
+      background: var(--dark-band);
+      color: var(--on-dark);
+      border-bottom: none;
+    }
+    .pro-band h2 { color: var(--on-dark); }
+    .pro-band .section-sub { color: #B0AEA5; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .tier {
+      border: 1px solid #3D3D3A;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      background: #1D1D1B;
+    }
+    .tier.featured {
+      border-color: var(--accent);
+      background: #231E1B;
+    }
+    .tier-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #B0AEA5;
+    }
+    .tier.featured .tier-tag { color: #FB923C; }
+    .tier-price {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      margin: 10px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tier-price span { font-size: 14px; font-family: var(--font-sans); font-weight: 400; color: #B0AEA5; }
+    .tier ul {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #E5E4DC;
+    }
+    .tier ul li::before {
+      content: "— ";
+      color: #FB923C;
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--dark-band);
+      color: #87867F;
+      border-top: 1px solid #2E2E2B;
+      padding: 28px 0 40px;
+      font-size: 13px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .workbench, .code-grid, .tier-grid { grid-template-columns: 1fr; }
+      .kpi-preview { grid-template-columns: repeat(2, 1fr); }
+      .kpi-cell { border-bottom: 1px solid var(--hairline); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 0 18px; }
+      .brand { font-size: 14px; }
+      .btn-sm { padding: 6px 11px; font-size: 12px; }
+    }
+    @media print {
+      header, .preset-bar, .panel, .export-bar, #mcp-section, #pro-section, footer, .hero-cta { display: none !important; }
+      .workbench { grid-template-columns: 1fr; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark"><span></span></span>
+        <span>Editorial Doc Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#studio" data-i18n="nav_studio">在线工作台</a>
+        <a href="#mcp-section" data-i18n="nav_mcp">MCP 开源接入</a>
+        <a href="https://taibaosen.github.io/ehs-yearend-studio/" target="_blank" rel="noopener" data-i18n="nav_ehs">EHS 安全年终版</a>
+        <a href="#pro-section" data-i18n="nav_pro">2026 高定 Pro 包</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langBtn" class="btn btn-oat btn-sm" type="button">EN</button>
+        <a class="btn btn-accent btn-sm" href="https://ifdian.net/a/taibaosen" target="_blank" rel="noopener" data-i18n="nav_sponsor">爱发电 Pro</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="eyebrow">EDITORIAL DOC MCP · v1.0</div>
+          <h1 data-i18n="hero_title">告别紫蓝 AI 模板，<br/>直出出版级 2026 年终汇报。</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            纯浏览器零登录，即时导出 300 DPI 杂志级数据图表（PNG）、16:9 现代编辑部风 PPTX 与带公式 Excel 台账；配套 MIT 开源 Python MCP Server，一行接入 Claude Code / Cursor / Antigravity。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#studio" data-i18n="cta_start">立即免费生成</a>
+            <a class="btn btn-oat" href="https://github.com/taibaosen/editorial-doc-mcp" target="_blank" rel="noopener">GitHub 开源仓库</a>
+            <a class="btn btn-accent" href="https://ifdian.net/a/taibaosen" target="_blank" rel="noopener" data-i18n="cta_pro">¥99 解锁 2026 年终 Pro 全套</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>4 套</strong> <span data-i18n="meta_themes">现代出版色盘</span></div>
+            <div><strong>300 DPI</strong> <span data-i18n="meta_dpi">中英混排零乱码</span></div>
+            <div><strong>MIT</strong> <span data-i18n="meta_license">开源 MCP + 零后端隐私安全</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="./assets/hero.jpg" alt="Editorial paper craft composition" />
+          <div class="hero-caption">
+            <span>EDITORIAL INK · #FAF9F5 / #C2410C</span>
+            <span>PPTX · DOCX · XLSX · 300 DPI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="studio_h2">在线年终汇报与图表工作台</h2>
+            <p class="section-sub" data-i18n="studio_sub">所有计算与文件导出均在本地浏览器完成，你的业务数据绝不上传任何服务器。</p>
+          </div>
+        </div>
+
+        <div class="preset-bar" id="presetBar">
+          <button class="pill active" data-preset="tech" type="button">互联网研发年终述职</button>
+          <button class="pill" data-preset="biz" type="button">商业增长经营复盘</button>
+          <button class="pill" data-preset="ehs" type="button">EHS 安全环保年度汇报</button>
+          <button class="pill" data-preset="ops" type="button">产研效能与 2027 规划</button>
+        </div>
+
+        <div class="workbench">
+          <div class="panel">
+            <div class="panel-title">01 / 汇报内容与图表参数</div>
+            <div class="field">
+              <label for="fTitle">汇报主标题</label>
+              <input id="fTitle" type="text" />
+            </div>
+            <div class="field">
+              <label for="fSub">副标题 / 核心结论</label>
+              <input id="fSub" type="text" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fPresenter">汇报人 / 部门</label>
+                <input id="fPresenter" type="text" />
+              </div>
+              <div class="field">
+                <label for="fTheme">出版级主题色盘</label>
+                <select id="fTheme">
+                  <option value="editorial_ink">Editorial Ink（暖纸砖红）</option>
+                  <option value="swiss_slate">Swiss Slate（瑞士极净青）</option>
+                  <option value="forest_paper">Forest Paper（松墨古铜）</option>
+                  <option value="terracotta_press">Terracotta Press（陶土刊印）</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fChartType">图表类型</label>
+                <select id="fChartType">
+                  <option value="hbar">横向条形图（中文长标签首选）</option>
+                  <option value="bar">纵向柱状图</option>
+                  <option value="line">趋势折线图</option>
+                  <option value="donut">环形占比图</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fUnit">数值单位</label>
+                <input id="fUnit" type="text" placeholder="%" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fChartTitle">图表标题（左对齐结论式）</label>
+              <input id="fChartTitle" type="text" />
+            </div>
+            <div class="field">
+              <label for="fSource">数据来源注脚</label>
+              <input id="fSource" type="text" />
+            </div>
+
+            <div class="panel-title" style="margin-top: 18px;">02 / 数据明细（支持单色重点高亮）</div>
+            <div class="data-rows" id="dataRows"></div>
+            <button id="addRowBtn" class="btn btn-oat btn-sm" type="button">+ 添加一行数据</button>
+
+            <div class="panel-title" style="margin-top: 18px;">03 / 2027 核心行动要点（每行一条）</div>
+            <div class="field">
+              <textarea id="fRoadmap" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="preview-stack">
+            <div class="kpi-preview" id="kpiPreview"></div>
+
+            <div class="canvas-frame">
+              <canvas id="chartCanvas" width="1840" height="1060"></canvas>
+              <div class="export-bar">
+                <button id="btnPng" class="btn btn-primary" type="button">导出 300 DPI 图表 PNG</button>
+                <button id="btnPptx" class="btn btn-accent" type="button">导出 16:9 编辑部风 PPTX</button>
+                <button id="btnXlsx" class="btn btn-oat" type="button">导出动态公式 Excel</button>
+                <button id="btnPrint" class="btn btn-oat" type="button">打印 / 存 PDF</button>
+                <span class="status-msg" id="exportStatus"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="mcp_h2">开源 MCP Server：让 AI 代理直接交付杂志级文件</h2>
+            <p class="section-sub" data-i18n="mcp_sub">内置跨平台中文字体自动检测与零依赖 JSON-RPC 2.0 协议层，兼容 Claude Code、Cursor、Windsurf 与 Antigravity。</p>
+          </div>
+          <a class="btn btn-oat" href="https://github.com/taibaosen/editorial-doc-mcp" target="_blank" rel="noopener">查看完整文档 →</a>
+        </div>
+
+        <div class="code-grid">
+          <div>
+<pre><code># 1. 安装开源包（MIT License）
+pip install git+https://github.com/taibaosen/editorial-doc-mcp.git
+
+# 2. 一键跑通全套 4 端示例（PPTX + DOCX + XLSX + 300 DPI PNG）
+editorial-doc-mcp --demo --out ./demo_output
+
+# 3. 写入 Claude Desktop / Cursor / Antigravity MCP 配置
+{
+  "mcpServers": {
+    "editorial-doc-mcp": {
+      "command": "editorial-doc-mcp",
+      "args": []
+    }
+  }
+}</code></pre>
+          </div>
+          <div class="demo-img-card">
+            <img src="./assets/demo/2026_editorial_demo_chart.png" alt="300 DPI Python MCP output sample" />
+            <div class="hero-caption">
+              <span>PYTHON ENGINE LIVE OUTPUT (300 DPI)</span>
+              <span>ZERO GARBLED CJK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro-section" class="pro-band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" style="color: #FB923C;">2026 YEAR-END COMMERCIAL EDITION</div>
+            <h2>开源免费用，年底急单与全套母版一键升级</h2>
+            <p class="section-sub">如果你正在赶 2026 年终述职、企业安全环保（EHS）年度汇报或管理层经营复盘，可直接通过爱发电获取完整离线四件套成品包与高定支持。</p>
+          </div>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier">
+            <div class="tier-tag">OPEN SOURCE · 永久免费</div>
+            <div class="tier-price">¥0 <span>/ MIT License</span></div>
+            <ul>
+              <li>浏览器工作台无限次导出 PNG / PPTX / XLSX</li>
+              <li>完整开源 Python MCP Server（5 个核心文档与图表工具）</li>
+              <li>4 套出版级主题与跨平台中文字体自动检测</li>
+              <li>完整 pytest 自动化测试与商业免费商用许可</li>
+            </ul>
+            <a class="btn btn-oat" style="width:100%;" href="https://github.com/taibaosen/editorial-doc-mcp" target="_blank" rel="noopener">前往 GitHub 获取开源版</a>
+          </div>
+
+          <div class="tier featured">
+            <div class="tier-tag">2026 年终高定 PRO 交付包 · 爱发电直达</div>
+            <div class="tier-price">¥99 <span>/ 永久交付包 + 优先支持</span></div>
+            <ul>
+              <li>《2026 商业与研发述职高定四件套》成品（20页 PPTX + Word 研报 + 动态公式 Excel + Typst 印刷级 PDF）</li>
+              <li>《2026 EHS 安全环保年终汇报与双重预防四件套》完整可编辑源文件</li>
+              <li>15 套行业深度 JSON 规格模板与 300 DPI 杂志图表母版脚本</li>
+              <li>支持爱发电留言需求，享受年底急单 1 对 1 高定排版优先通道</li>
+            </ul>
+            <a class="btn btn-accent" style="width:100%;" href="https://ifdian.net/a/taibaosen" target="_blank" rel="noopener">前往爱发电解锁 Pro 包（¥99） →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>Editorial Doc Studio · Built by <strong>taibaosen</strong> · MIT License</div>
+      <div style="display:flex; gap:18px;">
+        <a href="https://github.com/taibaosen/editorial-doc-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://taibaosen.github.io/ehs-yearend-studio/" target="_blank" rel="noopener">EHS 年终工作台</a>
+        <a href="https://ifdian.net/a/taibaosen" target="_blank" rel="noopener">爱发电赞助</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const THEMES = {
+      editorial_ink: { canvas: "#FAF9F5", surface: "#F5F4ED", ink: "#141413", muted: "#5E5D59", subtle: "#87867F", hairline: "#DEDCD1", accent: "#C2410C", secondary: "#1E3A5F", seriesMuted: "#C8C5BA", dark: "#141413" },
+      swiss_slate:   { canvas: "#FFFFFF", surface: "#F6F7F9", ink: "#111827", muted: "#4B5563", subtle: "#6B7280", hairline: "#E5E7EB", accent: "#1D4ED8", secondary: "#0F766E", seriesMuted: "#CBD5E1", dark: "#0F172A" },
+      forest_paper:  { canvas: "#F8F9F6", surface: "#EFF2EC", ink: "#141E19", muted: "#4A5A52", subtle: "#73847B", hairline: "#D5DDD7", accent: "#133A2E", secondary: "#B45309", seriesMuted: "#BFC9C2", dark: "#133A2E" },
+      terracotta_press: { canvas: "#FBF8F3", surface: "#F3EDE3", ink: "#1C1917", muted: "#57534E", subtle: "#78716C", hairline: "#E2D9CC", accent: "#9A3412", secondary: "#3F6212", seriesMuted: "#D6CFC4", dark: "#1C1917" },
+    };
+
+    const PRESETS = {
+      tech: {
+        theme: "editorial_ink", chartType: "hbar", unit: "%",
+        title: "2026 年度核心研发效能与架构升级复盘",
+        subtitle: "全链路自动化交付体系落地，核心服务可用性与研发人效双跃升",
+        presenter: "研发效能与平台工程团队 · 2026.12",
+        chartTitle: "2026 各季度项目按期交付率持续攀升至 95.8%",
+        source: "数据来源：工程效能度量平台（2026年1月—12月）",
+        kpis: [
+          { label: "年度营收支撑", value: "¥1,280万", note: "同比 +34.6%" },
+          { label: "Q4 按期交付率", value: "95.8%", note: "创全年峰值" },
+          { label: "自动化回归覆盖", value: "89.4%", note: "节省 4,200 人时" },
+          { label: "核心 SLA 稳定", value: "99.98%", note: "全年 0 P0 事故" }
+        ],
+        rows: [
+          { label: "Q1 架构解耦期", value: 76.2, hi: false },
+          { label: "Q2 流水线建设期", value: 82.5, hi: false },
+          { label: "Q3 自动化提效期", value: 88.1, hi: false },
+          { label: "Q4 高峰冲刺期", value: 95.8, hi: true }
+        ],
+        roadmap: "全面推行 AI 辅助编码与自动回归验收，人均交付产出再提升 40%\n建立云资源弹性扩缩容与 FinOps 看板，单位请求成本压降 25%\n沉淀 3 套行业级标准化交付模版，加速商业项目复制"
+      },
+      biz: {
+        theme: "swiss_slate", chartType: "bar", unit: "万",
+        title: "2026 年度商业增长与大客户留存经营报告",
+        subtitle: "高毛利产品线占比突破 62%，净收入留存率（NDR）稳居 118%",
+        presenter: "商业化与运营中心 · 2026.12",
+        chartTitle: "2026 四大业务线年度营收贡献对比（万元）",
+        source: "数据来源：财务管理口径未经审计汇总（2026.12）",
+        kpis: [
+          { label: "全年签约总额", value: "¥2,460万", note: "达成率 112%" },
+          { label: "综合毛利率", value: "68.4%", note: "同比 +6.2pp" },
+          { label: "大客户 NDR", value: "118%", note: "续约率 94.2%" },
+          { label: "获客回收周期", value: "4.6月", note: "缩短 1.8 个月" }
+        ],
+        rows: [
+          { label: "企业订阅 SaaS", value: 1120, hi: true },
+          { label: "定制交付服务", value: 640, hi: false },
+          { label: "行业数据产品", value: 450, hi: false },
+          { label: "生态联合分成", value: 250, hi: false }
+        ],
+        roadmap: "聚焦年费 20 万以上 KA 客户，标准化交付周期压缩至 14 天内\n构建自研内容获客与试用转付费漏斗，降低对渠道投放的依赖\n推出 2027 企业年度续费增购包，目标 NDR 提升至 122%"
+      },
+      ehs: {
+        theme: "forest_paper", chartType: "hbar", unit: "%",
+        title: "2026 年度 EHS 安全环保管理工作总结与 2027 计划",
+        subtitle: "全年实现零重伤、零环保行政处罚，隐患整改闭环率达 99.2%",
+        presenter: "安全环保管理部（EHS） · 2026.12",
+        chartTitle: "2026 各车间隐患排查整改闭环率排名（%）",
+        source: "数据来源：厂区双重预防机制年度统计台账（2026.01–12）",
+        kpis: [
+          { label: "安全运行天数", value: "365天", note: "重伤/亡事故为 0" },
+          { label: "隐患闭环率", value: "99.2%", note: "整改 618/623 项" },
+          { label: "TRIR 伤害率", value: "0.42", note: "同比下降 38%" },
+          { label: "危废合规处置", value: "100%", note: "零环保超标记录" }
+        ],
+        rows: [
+          { label: "总装一车间", value: 100.0, hi: true },
+          { label: "机加精密车间", value: 99.4, hi: false },
+          { label: "危化品仓储区", value: 99.1, hi: false },
+          { label: "公辅动力站房", value: 97.8, hi: false }
+        ],
+        roadmap: "2027 Q1 完成全厂 LEC 危险源动态复评与高风险作业电子审批全覆盖\n将外协施工与特种作业纳入入厂安全红线考核，实行 100% 岗前交底\n推进单位产值碳排与危废减量化，目标危废处置成本同比下降 12%"
+      },
+      ops: {
+        theme: "terracotta_press", chartType: "line", unit: "分",
+        title: "2026 组织协同与客户满意度年度复盘",
+        subtitle: "工单首次响应时长缩短 58%，重点客户 NPS 净推荐值突破 74 分",
+        presenter: "客户成功与运营部 · 2026.12",
+        chartTitle: "2026 年客户满意度 NPS 逐季跃升轨迹",
+        source: "数据来源：季度全量客户调研（有效样本 N=1,420）",
+        kpis: [
+          { label: "最新 NPS 得分", value: "74.5", note: "同比 +18.2 分" },
+          { label: "首次响应时长", value: "6.4分", note: "缩短 58%" },
+          { label: "知识库自助率", value: "64%", note: "减少重复工单" },
+          { label: "年度续费率", value: "93.8%", note: "超目标 3.8pp" }
+        ],
+        rows: [
+          { label: "2026 Q1", value: 56.3, hi: false },
+          { label: "2026 Q2", value: 62.8, hi: false },
+          { label: "2026 Q3", value: 69.1, hi: false },
+          { label: "2026 Q4", value: 74.5, hi: true }
+        ],
+        roadmap: "搭建客户健康度预警模型，提前 60 天识别续费风险\n完善自助文档中心与模板库，将自助解决率提升至 75%\n建立大客户季度经营复盘机制，同步驱动增购转化"
+      }
+    };
+
+    let state = structuredClone(PRESETS.tech);
+    let currentLang = "zh";
+
+    const I18N = {
+      en: {
+        nav_studio: "Web Studio", nav_mcp: "MCP Server", nav_ehs: "EHS Edition", nav_pro: "Pro Pack", nav_sponsor: "Get Pro Pack",
+        eyebrow: "EDITORIAL DOC MCP · v1.0",
+        hero_title: "Ditch Purple AI Slop.<br/>Ship Editorial-Grade 2026 Reports.",
+        hero_lead: "Zero-login browser studio exporting 300 DPI magazine PNG charts, 16:9 editorial PPTX decks, and live-formula XLSX sheets — backed by an MIT open-source Python MCP server for Claude Code, Cursor, and Antigravity.",
+        cta_start: "Launch Free Studio", cta_pro: "Unlock 2026 Pro Pack (¥99)",
+        meta_themes: "Curated Editorial Palettes", meta_dpi: "Crisp CJK + Latin Typography", meta_license: "MIT MCP · 100% Local Privacy",
+        studio_h2: "Interactive Editorial Deck & Chart Studio",
+        studio_sub: "Everything runs locally in your browser — your KPI data never leaves your device.",
+        mcp_h2: "Open-Source MCP Server for AI Coding Agents",
+        mcp_sub: "Automatic cross-platform CJK font discovery and zero-crash JSON-RPC 2.0 stdio transport."
+      },
+      zh: {
+        nav_studio: "在线工作台", nav_mcp: "MCP 开源接入", nav_ehs: "EHS 安全年终版", nav_pro: "2026 高定 Pro 包", nav_sponsor: "爱发电获取 Pro",
+        eyebrow: "EDITORIAL DOC MCP · v1.0",
+        hero_title: "告别紫蓝 AI 模板，<br/>直出出版级 2026 年终汇报。",
+        hero_lead: "纯浏览器零登录，即时导出 300 DPI 杂志级数据图表（PNG）、16:9 现代编辑部风 PPTX 与带公式 Excel 台账；配套 MIT 开源 Python MCP Server，一行接入 Claude Code / Cursor / Antigravity。",
+        cta_start: "立即免费生成", cta_pro: "¥99 解锁 2026 年终 Pro 全套",
+        meta_themes: "现代出版色盘", meta_dpi: "中英混排零乱码", meta_license: "开源 MCP + 零后端隐私安全",
+        studio_h2: "在线年终汇报与图表工作台",
+        studio_sub: "所有计算与文件导出均在本地浏览器完成，你的业务数据绝不上传任何服务器。",
+        mcp_h2: "开源 MCP Server：让 AI 代理直接交付杂志级文件",
+        mcp_sub: "内置跨平台中文字体自动检测与零依赖 JSON-RPC 2.0 协议层，兼容 Claude Code、Cursor、Windsurf 与 Antigravity。"
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function fmtVal(v, unit) {
+      const n = Number(v);
+      if (Number.isNaN(n)) return String(v);
+      const s = Math.abs(n - Math.round(n)) < 1e-6 ? n.toLocaleString("en-US") : n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      return s + (unit || "");
+    }
+
+    function syncInputsFromState() {
+      $("fTitle").value = state.title;
+      $("fSub").value = state.subtitle;
+      $("fPresenter").value = state.presenter;
+      $("fTheme").value = state.theme;
+      $("fChartType").value = state.chartType;
+      $("fUnit").value = state.unit;
+      $("fChartTitle").value = state.chartTitle;
+      $("fSource").value = state.source;
+      $("fRoadmap").value = state.roadmap;
+      renderDataRows();
+      renderKpis();
+      drawChart();
+    }
+
+    function renderKpis() {
+      const wrap = $("kpiPreview");
+      wrap.innerHTML = state.kpis.map((k) => `
+        <div class="kpi-cell">
+          <div class="kpi-label">${escapeHtml(k.label)}</div>
+          <div class="kpi-val">${escapeHtml(k.value)}</div>
+          <div class="kpi-note">${escapeHtml(k.note)}</div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderDataRows() {
+      const container = $("dataRows");
+      container.innerHTML = "";
+      state.rows.forEach((row, idx) => {
+        const div = document.createElement("div");
+        div.className = "data-row";
+        div.innerHTML = `
+          <input type="text" value="${escapeHtml(row.label)}" data-idx="${idx}" data-field="label" />
+          <input type="number" step="any" value="${row.value}" data-idx="${idx}" data-field="value" />
+          <label class="hi-toggle"><input type="checkbox" ${row.hi ? "checked" : ""} data-idx="${idx}" data-field="hi" />高亮</label>
+          <button class="row-del" type="button" data-del="${idx}" title="删除">×</button>
+        `;
+        container.appendChild(div);
+      });
+      container.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          if (f === "hi") state.rows[idx].hi = e.target.checked;
+          else if (f === "value") state.rows[idx].value = parseFloat(e.target.value) || 0;
+          else state.rows[idx].label = e.target.value;
+          drawChart();
+        });
+      });
+      container.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (state.rows.length <= 2) return;
+          state.rows.splice(Number(e.target.dataset.del), 1);
+          renderDataRows();
+          drawChart();
+        });
+      });
+    }
+
+    function drawChart(targetCanvas = $("chartCanvas")) {
+      const ctx = targetCanvas.getContext("2d");
+      const W = targetCanvas.width;
+      const H = targetCanvas.height;
+      const th = THEMES[state.theme] || THEMES.editorial_ink;
+      const hasHi = state.rows.some((r) => r.hi);
+
+      ctx.fillStyle = th.canvas;
+      ctx.fillRect(0, 0, W, H);
+
+      // Top accent bar + title
+      ctx.fillStyle = th.accent;
+      ctx.fillRect(88, 72, 64, 8);
+
+      ctx.fillStyle = th.ink;
+      ctx.font = '700 44px "Noto Serif SC", "Microsoft YaHei", serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillText(state.chartTitle || state.title, 88, 102, W - 176);
+
+      ctx.fillStyle = th.muted;
+      ctx.font = '400 25px "Inter", "Microsoft YaHei", sans-serif';
+      ctx.fillText(state.subtitle, 88, 166, W - 176);
+
+      // Hairline divider
+      ctx.strokeStyle = th.hairline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(88, 224);
+      ctx.lineTo(W - 88, 224);
+      ctx.stroke();
+
+      const rows = state.rows;
+      const maxVal = Math.max(...rows.map((r) => Math.max(0, Number(r.value) || 0)), 1);
+
+      if (state.chartType === "hbar") {
+        const leftX = 360;
+        const rightX = W - 180;
+        const plotW = rightX - leftX;
+        const startY = 278;
+        const plotH = H - 400;
+        const step = plotH / rows.length;
+        const barH = Math.min(68, step * 0.56);
+
+        ctx.strokeStyle = th.hairline;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(leftX, startY - 10);
+        ctx.lineTo(leftX, startY + plotH - 10);
+        ctx.stroke();
+
+        rows.forEach((r, i) => {
+          const cy = startY + i * step + step * 0.45;
+          const isHi = !hasHi || r.hi;
+          const bw = (Math.max(0, r.value) / maxVal) * plotW;
+
+          ctx.fillStyle = isHi ? th.ink : th.muted;
+          ctx.font = (isHi ? "600" : "400") + ' 27px "Inter", "Microsoft YaHei", sans-serif';
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(r.label, leftX - 28, cy, 250);
+
+          ctx.fillStyle = isHi ? th.accent : th.seriesMuted;
+          ctx.fillRect(leftX, cy - barH / 2, Math.max(4, bw), barH);
+
+          ctx.fillStyle = isHi ? th.ink : th.muted;
+          ctx.font = (isHi ? "700" : "500") + ' 27px "JetBrains Mono", "Microsoft YaHei", monospace';
+          ctx.textAlign = "left";
+          ctx.fillText(fmtVal(r.value, state.unit), leftX + bw + 20, cy);
+        });
+      } else if (state.chartType === "bar") {
+        const leftX = 120;
+        const rightX = W - 100;
+        const baseY = H - 185;
+        const topY = 285;
+        const plotH = baseY - topY;
+        const plotW = rightX - leftX;
+        const step = plotW / rows.length;
+        const barW = Math.min(130, step * 0.52);
+
+        for (let g = 0; g <= 4; g++) {
+          const gy = baseY - (plotH * g) / 4;
+          ctx.strokeStyle = th.hairline;
+          ctx.lineWidth = g === 0 ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(leftX, gy);
+          ctx.lineTo(rightX, gy);
+          ctx.stroke();
+        }
+
+        rows.forEach((r, i) => {
+          const cx = leftX + i * step + step / 2;
+          const isHi = !hasHi || r.hi;
+          const bh = (Math.max(0, r.value) / maxVal) * (plotH - 36);
+
+          ctx.fillStyle = isHi ? th.accent : th.seriesMuted;
+          ctx.fillRect(cx - barW / 2, baseY - bh, barW, Math.max(4, bh));
+
+          ctx.fillStyle = isHi ? th.ink : th.muted;
+          ctx.font = '700 26px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(fmtVal(r.value, state.unit), cx, baseY - bh - 14);
+
+          ctx.fillStyle = th.ink;
+          ctx.font = '500 24px "Inter", "Microsoft YaHei", sans-serif';
+          ctx.textBaseline = "top";
+          ctx.fillText(r.label, cx, baseY + 18, step - 16);
+        });
+      } else if (state.chartType === "line") {
+        const leftX = 140;
+        const rightX = W - 120;
+        const baseY = H - 185;
+        const topY = 295;
+        const plotH = baseY - topY;
+        const plotW = rightX - leftX;
+        const pts = rows.map((r, i) => ({
+          x: rows.length === 1 ? (leftX + rightX) / 2 : leftX + (plotW * i) / (rows.length - 1),
+          y: baseY - (Math.max(0, r.value) / maxVal) * (plotH - 40),
+          r
+        }));
+
+        for (let g = 0; g <= 4; g++) {
+          const gy = baseY - (plotH * g) / 4;
+          ctx.strokeStyle = th.hairline;
+          ctx.lineWidth = g === 0 ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(leftX, gy);
+          ctx.lineTo(rightX, gy);
+          ctx.stroke();
+        }
+
+        // Subtle area fill
+        ctx.fillStyle = th.accent + "1C";
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, baseY);
+        pts.forEach((p) => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(pts[pts.length - 1].x, baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = th.accent;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        pts.forEach((p) => {
+          ctx.fillStyle = th.canvas;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = th.accent;
+          ctx.lineWidth = 5;
+          ctx.stroke();
+
+          ctx.fillStyle = th.ink;
+          ctx.font = '700 26px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(fmtVal(p.r.value, state.unit), p.x, p.y - 18);
+
+          ctx.font = '500 24px "Inter", "Microsoft YaHei", sans-serif';
+          ctx.textBaseline = "top";
+          ctx.fillText(p.r.label, p.x, baseY + 18, 220);
+        });
+      } else if (state.chartType === "donut") {
+        const cx = 560;
+        const cy = 600;
+        const R = 250;
+        const rInner = 152;
+        const total = rows.reduce((a, b) => a + Math.max(0, Number(b.value) || 0), 0) || 1;
+        const cols = [th.accent, th.secondary, "#64748B", "#9A6B2F", "#94A3B8", "#475569"];
+        let angle = -Math.PI / 2;
+
+        rows.forEach((r, i) => {
+          const val = Math.max(0, Number(r.value) || 0);
+          const sweep = (val / total) * Math.PI * 2;
+          const col = r.hi ? th.accent : cols[(i + (hasHi ? 1 : 0)) % cols.length];
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, angle, angle + sweep);
+          ctx.arc(cx, cy, rInner, angle + sweep, angle, true);
+          ctx.closePath();
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.strokeStyle = th.canvas;
+          ctx.lineWidth = 6;
+          ctx.stroke();
+
+          // Legend right
+          const ly = 390 + i * 78;
+          ctx.fillStyle = col;
+          ctx.fillRect(960, ly - 14, 26, 26);
+          ctx.fillStyle = th.ink;
+          ctx.font = '600 26px "Inter", "Microsoft YaHei", sans-serif';
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(r.label, 1006, ly, 460);
+          ctx.fillStyle = th.muted;
+          ctx.font = '500 25px "JetBrains Mono", monospace';
+          ctx.fillText(`${fmtVal(val, state.unit)} (${((val / total) * 100).toFixed(1)}%)`, 1480, ly);
+
+          angle += sweep;
+        });
+
+        ctx.fillStyle = th.ink;
+        ctx.font = '700 50px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(fmtVal(total, state.unit), cx, cy - 16);
+        ctx.fillStyle = th.muted;
+        ctx.font = '400 24px "Inter", "Microsoft YaHei", sans-serif';
+        ctx.fillText("总计 / TOTAL", cx, cy + 36);
+      }
+
+      // Source footer
+      ctx.fillStyle = th.subtle;
+      ctx.font = '400 21px "Inter", "Microsoft YaHei", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(state.source || "Editorial Doc Studio", 88, H - 48);
+    }
+
+    function setStatus(msg) {
+      $("exportStatus").textContent = msg;
+      setTimeout(() => { if ($("exportStatus").textContent === msg) $("exportStatus").textContent = ""; }, 4500);
+    }
+
+    // Bind controls
+    ["fTitle", "fSub", "fPresenter", "fTheme", "fChartType", "fUnit", "fChartTitle", "fSource", "fRoadmap"].forEach((id) => {
+      $(id).addEventListener("input", () => {
+        state.title = $("fTitle").value;
+        state.subtitle = $("fSub").value;
+        state.presenter = $("fPresenter").value;
+        state.theme = $("fTheme").value;
+        state.chartType = $("fChartType").value;
+        state.unit = $("fUnit").value;
+        state.chartTitle = $("fChartTitle").value;
+        state.source = $("fSource").value;
+        state.roadmap = $("fRoadmap").value;
+        drawChart();
+      });
+    });
+
+    $("addRowBtn").addEventListener("click", () => {
+      state.rows.push({ label: `新项目 ${state.rows.length + 1}`, value: 85, hi: false });
+      renderDataRows();
+      drawChart();
+    });
+
+    document.querySelectorAll("#presetBar .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#presetBar .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state = structuredClone(PRESETS[btn.dataset.preset]);
+        syncInputsFromState();
+      });
+    });
+
+    $("btnPng").addEventListener("click", () => {
+      const off = document.createElement("canvas");
+      off.width = 2400;
+      off.height = 1380;
+      drawChart(off);
+      const link = document.createElement("a");
+      link.download = `editorial_chart_300dpi_${Date.now()}.png`;
+      link.href = off.toDataURL("image/png");
+      link.click();
+      setStatus("已导出 2400×1380 高清 PNG");
+    });
+
+    $("btnPptx").addEventListener("click", async () => {
+      if (typeof PptxGenJS === "undefined") {
+        setStatus("PPTX 引擎加载中，请稍候 2 秒重试");
+        return;
+      }
+      const th = THEMES[state.theme] || THEMES.editorial_ink;
+      const pptx = new PptxGenJS();
+      pptx.layout = "LAYOUT_WIDE";
+      const bg = th.canvas.replace("#", "");
+      const ink = th.ink.replace("#", "");
+      const muted = th.muted.replace("#", "");
+      const accent = th.accent.replace("#", "");
+      const hair = th.hairline.replace("#", "");
+      const font = "Microsoft YaHei";
+
+      // Slide 1: Cover
+      const s1 = pptx.addSlide();
+      s1.background = { color: bg };
+      s1.addShape(pptx.ShapeType.rect, { x: 0.85, y: 1.35, w: 0.9, h: 0.07, fill: { color: accent } });
+      s1.addText(state.title, { x: 0.85, y: 1.65, w: 11.4, h: 1.8, fontFace: font, fontSize: 36, bold: true, color: ink });
+      s1.addText(state.subtitle, { x: 0.85, y: 3.55, w: 10.5, h: 1.1, fontFace: font, fontSize: 16, color: muted });
+      s1.addShape(pptx.ShapeType.rect, { x: 0.85, y: 6.25, w: 11.6, h: 0.02, fill: { color: hair } });
+      s1.addText(state.presenter, { x: 0.85, y: 6.45, w: 9, h: 0.4, fontFace: font, fontSize: 12, color: muted });
+
+      // Slide 2: KPIs
+      const s2 = pptx.addSlide();
+      s2.background = { color: bg };
+      s2.addText("EXECUTIVE SUMMARY", { x: 0.85, y: 0.45, w: 5, h: 0.3, fontFace: font, fontSize: 10, bold: true, color: accent });
+      s2.addText("2026 核心指标总览", { x: 0.85, y: 0.78, w: 11, h: 0.65, fontFace: font, fontSize: 26, bold: true, color: ink });
+      s2.addShape(pptx.ShapeType.rect, { x: 0.85, y: 1.55, w: 11.6, h: 0.02, fill: { color: hair } });
+      state.kpis.forEach((k, idx) => {
+        const x = 0.85 + idx * 2.9;
+        if (idx > 0) s2.addShape(pptx.ShapeType.rect, { x: x - 0.15, y: 2.3, w: 0.015, h: 3.2, fill: { color: hair } });
+        s2.addText(k.label, { x, y: 2.4, w: 2.6, h: 0.4, fontFace: font, fontSize: 13, bold: true, color: muted });
+        s2.addText(k.value, { x, y: 3.0, w: 2.6, h: 1.1, fontFace: font, fontSize: 34, bold: true, color: idx === 0 ? accent : ink });
+        s2.addText(k.note, { x, y: 4.3, w: 2.6, h: 0.8, fontFace: font, fontSize: 12, color: muted });
+      });
+
+      // Slide 3: High-res chart
+      const s3 = pptx.addSlide();
+      s3.background = { color: bg };
+      s3.addText("DATA INSIGHT", { x: 0.85, y: 0.45, w: 5, h: 0.3, fontFace: font, fontSize: 10, bold: true, color: accent });
+      s3.addText(state.chartTitle, { x: 0.85, y: 0.78, w: 11.4, h: 0.65, fontFace: font, fontSize: 24, bold: true, color: ink });
+      s3.addShape(pptx.ShapeType.rect, { x: 0.85, y: 1.52, w: 11.6, h: 0.02, fill: { color: hair } });
+      const chartDataUrl = $("chartCanvas").toDataURL("image/png");
+      s3.addImage({ data: chartDataUrl, x: 0.85, y: 1.72, w: 8.6, h: 4.95 });
+      s3.addShape(pptx.ShapeType.rect, { x: 9.75, y: 2.0, w: 0.06, h: 1.1, fill: { color: accent } });
+      s3.addText(state.subtitle, { x: 9.95, y: 2.0, w: 2.6, h: 2.4, fontFace: font, fontSize: 13.5, bold: true, color: ink });
+
+      // Slide 4: 2027 Roadmap
+      const s4 = pptx.addSlide();
+      s4.background = { color: bg };
+      s4.addText("2027 ACTION PLAN", { x: 0.85, y: 0.45, w: 5, h: 0.3, fontFace: font, fontSize: 10, bold: true, color: accent });
+      s4.addText("2027 核心增量规划与落地路线", { x: 0.85, y: 0.78, w: 11.4, h: 0.65, fontFace: font, fontSize: 26, bold: true, color: ink });
+      s4.addShape(pptx.ShapeType.rect, { x: 0.85, y: 1.55, w: 11.6, h: 0.02, fill: { color: hair } });
+      const bullets = state.roadmap.split("\n").map((s) => s.trim()).filter(Boolean);
+      bullets.forEach((b, i) => {
+        const y = 2.15 + i * 1.15;
+        s4.addShape(pptx.ShapeType.rect, { x: 0.85, y: y + 0.14, w: 0.14, h: 0.14, fill: { color: accent } });
+        s4.addText(b, { x: 1.18, y, w: 11.1, h: 0.9, fontFace: font, fontSize: 16, color: ink });
+      });
+
+      await pptx.writeFile({ fileName: "2026_editorial_deck.pptx" });
+      setStatus("已导出 16:9 现代编辑部风 PPTX（4 页）");
+    });
+
+    $("btnXlsx").addEventListener("click", () => {
+      if (typeof XLSX === "undefined") {
+        setStatus("Excel 引擎加载中，请稍候重试");
+        return;
+      }
+      const aoa = [
+        [state.title],
+        [state.subtitle],
+        ["项目名称", `指标数值 (${state.unit || "值"})`, "重点高亮"],
+        ...state.rows.map((r) => [r.label, Number(r.value) || 0, r.hi ? "是" : "否"])
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      const lastDataRow = 3 + state.rows.length;
+      const sumRow = lastDataRow + 1;
+      ws[`A${sumRow}`] = { t: "s", v: "合计 (SUM)" };
+      ws[`B${sumRow}`] = { t: "n", f: `SUM(B4:B${lastDataRow})` };
+      ws[`A${sumRow + 1}`] = { t: "s", v: "均值 (AVERAGE)" };
+      ws[`B${sumRow + 1}`] = { t: "n", f: `AVERAGE(B4:B${lastDataRow})` };
+      ws["!ref"] = `A1:C${sumRow + 1}`;
+      ws["!cols"] = [{ wch: 26 }, { wch: 18 }, { wch: 12 }];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "2026核心指标");
+      XLSX.writeFile(wb, "2026_editorial_metrics.xlsx");
+      setStatus("已导出带动态 SUM/AVERAGE 公式的 Excel");
+    });
+
+    $("btnPrint").addEventListener("click", () => window.print());
+
+    $("langBtn").addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      $("langBtn").textContent = currentLang === "zh" ? "EN" : "中文";
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+    });
+
+    syncInputsFromState();
+  </script>
+</body>
+</html>
