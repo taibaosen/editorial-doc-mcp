@@ -58,7 +58,7 @@ def render_editorial_chart(
         ]
         bars = ax.barh(y, values, height=0.58, color=colors, edgecolor="none", zorder=3)
         ax.set_yticks(y)
-        ax.set_yticklabels(labels, fontsize=11, color=theme.ink, fontweight="medium")
+        ax.set_yticklabels(labels, fontsize=11, color=theme.ink, fontweight="normal")
         ax.xaxis.set_visible(False)
         for spine in ("top", "right", "bottom"):
             ax.spines[spine].set_visible(False)
@@ -106,7 +106,7 @@ def render_editorial_chart(
                     va="bottom",
                     fontsize=9.5,
                     color=theme.ink,
-                    fontweight="semibold",
+                    fontweight="bold",
                 )
         ax.set_xticks(x)
         ax.set_xticklabels(labels, fontsize=10.5, color=theme.ink)
@@ -145,7 +145,7 @@ def render_editorial_chart(
                     ha="center",
                     fontsize=9.2,
                     color=theme.ink,
-                    fontweight="semibold" if idx == 0 else "normal",
+                    fontweight="bold" if idx == 0 else "normal",
                 )
         ax.set_xticks(x)
         ax.set_xticklabels(labels, fontsize=10.5, color=theme.ink)

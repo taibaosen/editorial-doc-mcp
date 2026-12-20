@@ -30,9 +30,13 @@ Default LLM-generated Office files suffer from three persistent failures: garble
 
 ## Quick Start
 
-### 1. Install
+### 1. Run Zero-Install via `uvx` (Recommended) or Install via `pip`
 
 ```bash
+# Zero-install instant demo via uvx
+uvx --from git+https://github.com/taibaosen/editorial-doc-mcp.git editorial-doc-mcp --demo --out ./demo_output
+
+# Or install into your Python environment
 pip install git+https://github.com/taibaosen/editorial-doc-mcp.git
 ```
 
@@ -54,8 +58,8 @@ This generates:
 {
   "mcpServers": {
     "editorial-doc-mcp": {
-      "command": "editorial-doc-mcp",
-      "args": []
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/taibaosen/editorial-doc-mcp.git", "editorial-doc-mcp"]
     }
   }
 }
