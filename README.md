@@ -30,11 +30,14 @@ Default LLM-generated Office files suffer from three persistent failures: garble
 
 ## Quick Start
 
-### 1. Run Zero-Install via `uvx` (Recommended) or Install via `pip`
+### 1. Run Zero-Install via `uvx` (Recommended), Install as Agent Skill, or Install via `pip`
 
 ```bash
 # Zero-install instant demo via uvx
 uvx --from git+https://github.com/taibaosen/editorial-doc-mcp.git editorial-doc-mcp --demo --out ./demo_output
+
+# Install as Agent Skill (Claude Code / Codex / Cursor / Antigravity)
+npx skills add taibaosen/editorial-doc-mcp
 
 # Or install into your Python environment
 pip install git+https://github.com/taibaosen/editorial-doc-mcp.git
