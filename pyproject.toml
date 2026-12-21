@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "editorial-doc-mcp"
-version = "1.0.0"
+version = "1.1.0"
 description = "Publication-grade Chinese/English editorial charts (300 DPI), 16:9 widescreen PPTX decks, executive DOCX reports, and formula-driven XLSX workbooks via MCP & CLI — zero garbled CJK, zero AI-slop purple gradients."
 readme = "README.md"
 license = { text = "MIT" }

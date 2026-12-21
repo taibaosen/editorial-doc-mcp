@@ -74,7 +74,7 @@ This generates:
 
 | Tool | Description |
 | :--- | :--- |
-| `render_editorial_chart` | Render standalone 300 DPI PNG charts (`hbar`, `bar`, `line`, `area`, `donut`) with single-color focus highlighting and source footnotes. |
+| `render_editorial_chart` | Render standalone 300 DPI PNG charts (`hbar`, `bar`, `line`, `area`, `donut`, `waterfall`) with single-color focus highlighting, bridge connectors, and source footnotes. |
 | `generate_editorial_pptx` | Build 16:9 widescreen decks with 5 clean layouts (`section`, `kpi`, `two_column`, `chart`, `bullets`) and generous whitespace. |
 | `generate_executive_docx` | Build Word reports with editorial mastheads, left-bar executive callouts, academic three-line tables, and 300 DPI figures. |
 | `generate_formula_xlsx` | Build styled multi-sheet Excel workbooks with frozen headers, auto column widths, live `=SUM()` summary rows, and native Excel bar charts. |

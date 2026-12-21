@@ -14,17 +14,18 @@ from editorial_doc_mcp.server import handle_jsonrpc_message
 
 
 def test_render_all_chart_types(tmp_path: Path) -> None:
-    for ctype in ("hbar", "bar", "line", "area", "donut"):
+    for ctype in ("hbar", "bar", "line", "area", "donut", "waterfall"):
         out = tmp_path / f"chart_{ctype}.png"
+        vals = [100, 35, -12, 123] if ctype == "waterfall" else [70, 80, 88, 96]
         spec = {
             "type": ctype,
             "title": f"测试图表 {ctype}",
             "subtitle": "副标题校验中文渲染无乱码",
             "source": "来源：pytest",
-            "unit": "%",
+            "unit": "%" if ctype != "waterfall" else "万",
             "highlight": ["Q4"],
-            "labels": ["Q1", "Q2", "Q3", "Q4"],
-            "series": [{"name": "达成率", "values": [70, 80, 88, 96]}],
+            "labels": ["年初基线", "新增订阅", "成本变化", "年末净值"] if ctype == "waterfall" else ["Q1", "Q2", "Q3", "Q4"],
+            "series": [{"name": "达成率", "values": vals}],
         }
         res = json.loads(render_editorial_chart(str(out), json.dumps(spec, ensure_ascii=False), theme="editorial_ink"))
         assert res["status"] == "ok"

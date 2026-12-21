@@ -185,6 +185,61 @@ def render_editorial_chart(
             fontsize=10,
             labelcolor=theme.ink,
         )
+    elif chart_type == "waterfall":
+        vals = [float(v) for v in series_list[0]["values"]]
+        totals = set(str(x) for x in spec.get("totals", []))
+        x = np.arange(len(labels))
+        running = 0.0
+        bottoms: List[float] = []
+        heights: List[float] = []
+        colors: List[str] = []
+        tops: List[float] = []
+        for idx, (lbl, v) in enumerate(zip(labels, vals)):
+            is_total = (idx == 0) or (idx == len(labels) - 1 and not totals) or (lbl in totals)
+            if is_total:
+                if idx == 0:
+                    running = v
+                bottoms.append(0.0)
+                heights.append(running if (idx == len(labels) - 1 and v == 0) else v)
+                tops.append(heights[-1])
+                colors.append(theme.ink)
+                running = heights[-1]
+            else:
+                start = running
+                end = running + v
+                bottoms.append(min(start, end))
+                heights.append(abs(v))
+                tops.append(end)
+                colors.append(theme.secondary if v >= 0 else theme.accent)
+                running = end
+        bars = ax.bar(x, heights, bottom=bottoms, width=0.52, color=colors, zorder=3)
+        max_top = max(max(tops), 1.0)
+        min_bot = min(min(bottoms), 0.0)
+        span = max(max_top - min_bot, 1.0)
+        for i in range(len(labels) - 1):
+            ax.plot([x[i] + 0.26, x[i + 1] - 0.26], [tops[i], tops[i]], linestyle="--", linewidth=0.9, color=theme.subtle, zorder=2)
+        for idx, (bar, lbl, v) in enumerate(zip(bars, labels, vals)):
+            is_total = (idx == 0) or (idx == len(labels) - 1 and not totals) or (lbl in totals)
+            txt = _fmt(heights[idx]) if is_total else (("+" if v > 0 else "") + _fmt(v))
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                bottoms[idx] + heights[idx] + span * 0.025,
+                txt,
+                ha="center",
+                va="bottom",
+                fontsize=9.5,
+                fontweight="bold",
+                color=theme.ink,
+            )
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=10, color=theme.ink)
+        ax.set_ylim(min_bot, max_top + span * 0.16)
+        ax.yaxis.grid(True, linestyle="-", linewidth=0.7, color=theme.hairline, zorder=0)
+        for spine in ("top", "right", "left"):
+            ax.spines[spine].set_visible(False)
+        ax.spines["bottom"].set_color(theme.hairline)
+        ax.tick_params(axis="both", length=0, pad=8, colors=theme.muted)
+
     else:
         raise ValueError(f"Unsupported chart type: {chart_type}")
 
