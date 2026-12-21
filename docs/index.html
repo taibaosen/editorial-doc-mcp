@@ -483,6 +483,36 @@
       color: #FB923C;
       font-weight: 700;
     }
+    .proof-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .proof-item {
+      background: #1D1D1B;
+      border: 1px solid #3D3D3A;
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .proof-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .proof-cap {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #B0AEA5;
+    }
+    .deliver-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #C2C0B6;
+      line-height: 1.55;
+    }
 
     footer {
       background: var(--dark-band);
@@ -500,7 +530,7 @@
     }
 
     @media (max-width: 960px) {
-      .hero-grid, .workbench, .code-grid, .tier-grid { grid-template-columns: 1fr; }
+      .hero-grid, .workbench, .code-grid, .tier-grid, .proof-gallery { grid-template-columns: 1fr; }
       .kpi-preview { grid-template-columns: repeat(2, 1fr); }
       .kpi-cell { border-bottom: 1px solid var(--hairline); }
       .nav-links { display: none; }
@@ -733,6 +763,18 @@ editorial-doc-mcp --demo --out ./demo_output
               <li>支持爱发电留言需求，享受年底急单 1 对 1 高定排版优先通道</li>
             </ul>
             <a class="btn btn-accent" style="width:100%;" href="https://ifdian.net/a/taibaosen" target="_blank" rel="noopener">前往爱发电解锁 Pro 包（¥99） →</a>
+            <div class="deliver-note">交付方式：在爱发电赞助 ¥99 方案（或自选金额）后留言你的邮箱，或将订单号发送至 <strong>eling9371@gmail.com</strong>，24 小时内直发完整可编辑四件套 ZIP 源文件包。</div>
+          </div>
+        </div>
+
+        <div class="proof-gallery">
+          <div class="proof-item">
+            <img src="./assets/pro_preview/biz_p1.png" alt="2026 商业与研发年终述职四件套实拍样张" />
+            <div class="proof-cap">PRO 成品实拍 01 · 《2026 商业研发述职高定四件套》Typst 矢量版面（同步含 PPTX / DOCX / 公式 Excel）</div>
+          </div>
+          <div class="proof-item">
+            <img src="./assets/pro_preview/ehs_p1.png" alt="2026 EHS 安全环保年终总结四件套实拍样张" />
+            <div class="proof-cap">PRO 成品实拍 02 · 《2026 EHS 安全环保总结四件套》松墨出版主题（含 TRIR/LEC 全套源文件）</div>
           </div>
         </div>
       </div>
