@@ -1,5 +1,7 @@
 # Editorial Doc MCP (`editorial-doc-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-taibaosen-editorial-doc-mcp-4910a50a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-taibaosen-editorial-doc-mcp-4910a50a)
+
 **Publication-grade Chinese/English 300 DPI charts, 16:9 widescreen PowerPoint decks, executive Word reports, and formula-driven Excel workbooks via MCP & CLI — zero garbled CJK, zero purple AI-slop.**
 
 [![CI](https://github.com/taibaosen/editorial-doc-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/taibaosen/editorial-doc-mcp/actions/workflows/ci.yml)
