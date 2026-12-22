@@ -6,6 +6,7 @@
   <title>Editorial Doc Studio — 2026 零 AI 味中文出版级年终汇报与图表工作台</title>
   <meta name="description" content="免费在线生成 300 DPI 杂志级数据图表 PNG、16:9 现代编辑部风 PPTX 与动态公式 Excel；开源 MCP Server 一键接入 Claude Code / Cursor / Antigravity。" />
   <link rel="canonical" href="https://taibaosen.github.io/editorial-doc-mcp/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2.5' fill='%23C2410C'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Editorial Doc Studio — 2026 零 AI 味中文出版级年终汇报与图表工作台" />
   <meta property="og:description" content="浏览器免登录直出 300 DPI 杂志级图表 PNG、16:9 编辑部风 PPTX 与动态公式 Excel；MIT 开源 Python MCP Server。" />
@@ -219,6 +220,9 @@
     .hero-caption {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       padding: 10px 4px 2px;
       font-family: var(--font-mono);
       font-size: 11.5px;
@@ -274,11 +278,13 @@
       gap: 28px;
       align-items: start;
     }
+    .hero-grid > *, .workbench > *, .code-grid > *, .tier-grid > *, .proof-gallery > * { min-width: 0; }
     .panel {
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-md);
       padding: 22px;
+      min-width: 0;
     }
     .panel-title {
       font-size: 12px;
@@ -290,7 +296,7 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--hairline);
     }
-    .field { margin-bottom: 13px; }
+    .field { margin-bottom: 13px; min-width: 0; }
     .field label {
       display: block;
       font-size: 12.5px;
@@ -318,7 +324,7 @@
     .data-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .data-row {
       display: grid;
-      grid-template-columns: 1fr 86px 52px 30px;
+      grid-template-columns: minmax(0, 1fr) 82px 52px 30px;
       gap: 6px;
       align-items: center;
     }
@@ -494,7 +500,10 @@
       border: 1px solid #3D3D3A;
       border-radius: var(--radius-md);
       padding: 12px;
+      cursor: zoom-in;
+      transition: border-color 0.16s ease;
     }
+    .proof-item:hover { border-color: var(--accent); }
     .proof-item img {
       width: 100%;
       height: auto;
@@ -506,6 +515,88 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: #B0AEA5;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .proof-zoom-hint {
+      color: #FB923C;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+    .demo-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .demo-tab {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .demo-tab.active {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+    .wf-hint {
+      display: none;
+      margin: -4px 0 12px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .wf-hint.show { display: block; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 20, 19, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-card {
+      max-width: 920px;
+      max-height: 92vh;
+      width: 100%;
+      background: #1D1D1B;
+      border: 1px solid #3D3D3A;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #E5E4DC;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .lightbox-body {
+      overflow: auto;
+      border-radius: 6px;
+      background: #FAF9F5;
+    }
+    .lightbox-body img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .deliver-note {
       margin-top: 14px;
@@ -539,6 +630,9 @@
       .container { padding: 0 18px; }
       .brand { font-size: 14px; }
       .btn-sm { padding: 6px 11px; font-size: 12px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
+      .data-row { grid-template-columns: minmax(0, 1fr) 70px 46px 28px; }
     }
     @media print {
       header, .preset-bar, .panel, .export-bar, #mcp-section, #pro-section, footer, .hero-cta { display: none !important; }
@@ -557,8 +651,9 @@
       <nav class="nav-links">
         <a href="#studio" data-i18n="nav_studio">在线工作台</a>
         <a href="#mcp-section" data-i18n="nav_mcp">MCP 开源接入</a>
-        <a href="https://taibaosen.github.io/ehs-yearend-studio/" target="_blank" rel="noopener" data-i18n="nav_ehs">EHS 安全年终版</a>
-        <a href="#pro-section" data-i18n="nav_pro">2026 高定 Pro 包</a>
+        <a href="https://taibaosen.github.io/ehs-yearend-studio/" target="_blank" rel="noopener" data-i18n="nav_ehs">EHS 安全版</a>
+        <a href="https://taibaosen.github.io/yearend-bonus-tax-optimizer/" target="_blank" rel="noopener" data-i18n="nav_tax">年终奖个税</a>
+        <a href="#pro-section" data-i18n="nav_pro">2026 Pro 包</a>
       </nav>
       <div class="nav-actions">
         <button id="langBtn" class="btn btn-oat btn-sm" type="button">EN</button>
@@ -571,7 +666,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow" data-i18n="eyebrow">EDITORIAL DOC MCP · v1.0</div>
+          <div class="eyebrow" data-i18n="eyebrow">EDITORIAL DOC MCP · v1.1</div>
           <h1 data-i18n="hero_title">告别紫蓝 AI 模板，<br/>直出出版级 2026 年终汇报。</h1>
           <p class="hero-lead" data-i18n="hero_lead">
             纯浏览器零登录，即时导出 300 DPI 杂志级数据图表（PNG）、16:9 现代编辑部风 PPTX 与带公式 Excel 台账；配套 MIT 开源 Python MCP Server，一行接入 Claude Code / Cursor / Antigravity。
@@ -608,6 +703,7 @@
 
         <div class="preset-bar" id="presetBar">
           <button class="pill active" data-preset="tech" type="button">互联网研发年终述职</button>
+          <button class="pill" data-preset="bridge" type="button">财务营收归因瀑布图</button>
           <button class="pill" data-preset="biz" type="button">商业增长经营复盘</button>
           <button class="pill" data-preset="ehs" type="button">EHS 安全环保年度汇报</button>
           <button class="pill" data-preset="ops" type="button">产研效能与 2027 规划</button>
@@ -644,6 +740,7 @@
                 <label for="fChartType">图表类型</label>
                 <select id="fChartType">
                   <option value="hbar">横向条形图（中文长标签首选）</option>
+                  <option value="waterfall">归因瀑布桥图（财务/增长复盘）</option>
                   <option value="bar">纵向柱状图</option>
                   <option value="line">趋势折线图</option>
                   <option value="donut">环形占比图</option>
@@ -664,6 +761,7 @@
             </div>
 
             <div class="panel-title" style="margin-top: 18px;">02 / 数据明细（支持单色重点高亮）</div>
+            <div class="wf-hint" id="wfHint">瀑布图规则：首行是基期总量、中间行填写正负增减量（如 +520 / -130）、末行填写 0 将自动汇总期末总值。</div>
             <div class="data-rows" id="dataRows"></div>
             <button id="addRowBtn" class="btn btn-oat btn-sm" type="button">+ 添加一行数据</button>
 
@@ -703,26 +801,32 @@
 
         <div class="code-grid">
           <div>
-<pre><code># 1. 安装开源包（MIT License）
-pip install git+https://github.com/taibaosen/editorial-doc-mcp.git
+<pre><code># 1. 零安装直接运行（推荐 uvx）或安装 Agent Skill
+npx skills add taibaosen/editorial-doc-mcp
+uvx --from git+https://github.com/taibaosen/editorial-doc-mcp.git editorial-doc-mcp --demo
 
-# 2. 一键跑通全套 4 端示例（PPTX + DOCX + XLSX + 300 DPI PNG）
-editorial-doc-mcp --demo --out ./demo_output
-
-# 3. 写入 Claude Desktop / Cursor / Antigravity MCP 配置
+# 2. 写入 Claude Desktop / Cursor / Antigravity MCP 配置
 {
   "mcpServers": {
     "editorial-doc-mcp": {
-      "command": "editorial-doc-mcp",
-      "args": []
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/taibaosen/editorial-doc-mcp.git",
+        "editorial-doc-mcp"
+      ]
     }
   }
 }</code></pre>
           </div>
           <div class="demo-img-card">
-            <img src="./assets/demo/2026_editorial_demo_chart.png" alt="300 DPI Python MCP output sample" />
+            <div class="demo-tabs" id="demoTabs">
+              <button class="demo-tab active" data-src="./assets/demo/2026_editorial_demo_chart.png" data-cap="HBAR · 300 DPI PYTHON OUTPUT" type="button">横向条形图实拍</button>
+              <button class="demo-tab" data-src="./assets/demo/2026_waterfall_demo.png" data-cap="WATERFALL BRIDGE · 300 DPI PYTHON OUTPUT" type="button">财务瀑布桥图实拍</button>
+            </div>
+            <img id="demoPreviewImg" src="./assets/demo/2026_editorial_demo_chart.png" alt="300 DPI Python MCP output sample" />
             <div class="hero-caption">
-              <span>PYTHON ENGINE LIVE OUTPUT (300 DPI)</span>
+              <span id="demoPreviewCap">HBAR · 300 DPI PYTHON OUTPUT</span>
               <span>ZERO GARBLED CJK</span>
             </div>
           </div>
@@ -768,25 +872,45 @@ editorial-doc-mcp --demo --out ./demo_output
         </div>
 
         <div class="proof-gallery">
-          <div class="proof-item">
+          <div class="proof-item" data-zoom-src="./assets/pro_preview/biz_p1.png" data-zoom-cap="PRO 成品实拍 01 · 《2026 商业研发述职高定四件套》Typst 印刷级 A4 版面">
             <img src="./assets/pro_preview/biz_p1.png" alt="2026 商业与研发年终述职四件套实拍样张" />
-            <div class="proof-cap">PRO 成品实拍 01 · 《2026 商业研发述职高定四件套》Typst 矢量版面（同步含 PPTX / DOCX / 公式 Excel）</div>
+            <div class="proof-cap">
+              <span>PRO 成品实拍 01 · 《2026 商业研发述职高定四件套》Typst 矢量版面</span>
+              <span class="proof-zoom-hint">点击放大审阅</span>
+            </div>
           </div>
-          <div class="proof-item">
+          <div class="proof-item" data-zoom-src="./assets/pro_preview/ehs_p1.png" data-zoom-cap="PRO 成品实拍 02 · 《2026 EHS 安全环保总结四件套》松墨出版主题 A4 版面">
             <img src="./assets/pro_preview/ehs_p1.png" alt="2026 EHS 安全环保年终总结四件套实拍样张" />
-            <div class="proof-cap">PRO 成品实拍 02 · 《2026 EHS 安全环保总结四件套》松墨出版主题（含 TRIR/LEC 全套源文件）</div>
+            <div class="proof-cap">
+              <span>PRO 成品实拍 02 · 《2026 EHS 安全环保总结四件套》松墨出版主题</span>
+              <span class="proof-zoom-hint">点击放大审阅</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <div class="lightbox" id="proofLightbox" role="dialog" aria-modal="true" aria-label="Pro 样张高清放大查看">
+    <div class="lightbox-card">
+      <div class="lightbox-bar">
+        <span id="lightboxCap"></span>
+        <button id="lightboxClose" class="btn btn-oat btn-sm" type="button">关闭 (ESC)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="Pro pack full resolution preview" />
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container footer-row">
       <div>Editorial Doc Studio · Built by <strong>taibaosen</strong> · MIT License</div>
-      <div style="display:flex; gap:18px;">
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
         <a href="https://github.com/taibaosen/editorial-doc-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.tensorblock.co/mcp/servers/github-taibaosen-editorial-doc-mcp-4910a50a" target="_blank" rel="noopener">TensorBlock MCP</a>
         <a href="https://taibaosen.github.io/ehs-yearend-studio/" target="_blank" rel="noopener">EHS 年终工作台</a>
+        <a href="https://taibaosen.github.io/yearend-bonus-tax-optimizer/" target="_blank" rel="noopener">年终奖个税优化器</a>
         <a href="https://ifdian.net/a/taibaosen" target="_blank" rel="noopener">爱发电赞助</a>
       </div>
     </div>
@@ -821,6 +945,29 @@ editorial-doc-mcp --demo --out ./demo_output
           { label: "Q4 高峰冲刺期", value: 95.8, hi: true }
         ],
         roadmap: "全面推行 AI 辅助编码与自动回归验收，人均交付产出再提升 40%\n建立云资源弹性扩缩容与 FinOps 看板，单位请求成本压降 25%\n沉淀 3 套行业级标准化交付模版，加速商业项目复制"
+      },
+      bridge: {
+        theme: "editorial_ink", chartType: "waterfall", unit: "万",
+        title: "2026 年度营收增长归因与利润桥图复盘",
+        subtitle: "大客户增购与新客签约贡献 +930 万增量，抵消流失后全年净增 +980 万",
+        presenter: "财务经营分析部（FP&A） · 2026.12",
+        chartTitle: "2025 至 2026 年度核心营收归因瀑布桥图（万元）",
+        source: "数据来源：管理口径财务归因汇总（2025–2026 年度对比）",
+        kpis: [
+          { label: "2025 基期营收", value: "¥1,480万", note: "上年经审计基数" },
+          { label: "年度净增量", value: "+¥980万", note: "同比 +66.2%" },
+          { label: "大客户增购", value: "+¥520万", note: "第一增长引擎" },
+          { label: "2026 期末营收", value: "¥2,460万", note: "达成预算 112%" }
+        ],
+        rows: [
+          { label: "2025 基期", value: 1480, hi: true },
+          { label: "大客户增购", value: 520, hi: false },
+          { label: "新客签约", value: 410, hi: false },
+          { label: "套餐升级", value: 180, hi: false },
+          { label: "流失抵扣", value: -130, hi: false },
+          { label: "2026 期末", value: 2460, hi: true }
+        ],
+        roadmap: "扩大年费 20 万以上 KA 客户增购包覆盖，目标净收入留存率（NDR）突破 122%\n建立流失前 60 天健康度预警机制，将年度流失抵扣压降至 5% 以内\n以高毛利标准化产品替代低毛利定制单，推动综合毛利率提升 4 个百分点"
       },
       biz: {
         theme: "swiss_slate", chartType: "bar", unit: "万",
@@ -892,10 +1039,10 @@ editorial-doc-mcp --demo --out ./demo_output
 
     const I18N = {
       en: {
-        nav_studio: "Web Studio", nav_mcp: "MCP Server", nav_ehs: "EHS Edition", nav_pro: "Pro Pack", nav_sponsor: "Get Pro Pack",
-        eyebrow: "EDITORIAL DOC MCP · v1.0",
+        nav_studio: "Web Studio", nav_mcp: "MCP Server", nav_ehs: "EHS Edition", nav_tax: "Bonus Tax", nav_pro: "Pro Pack", nav_sponsor: "Get Pro Pack",
+        eyebrow: "EDITORIAL DOC MCP · v1.1",
         hero_title: "Ditch Purple AI Slop.<br/>Ship Editorial-Grade 2026 Reports.",
-        hero_lead: "Zero-login browser studio exporting 300 DPI magazine PNG charts, 16:9 editorial PPTX decks, and live-formula XLSX sheets — backed by an MIT open-source Python MCP server for Claude Code, Cursor, and Antigravity.",
+        hero_lead: "Zero-login browser studio exporting 300 DPI magazine PNG charts (incl. Waterfall Bridges), 16:9 editorial PPTX decks, and live-formula XLSX sheets — backed by an MIT open-source Python MCP server for Claude Code, Cursor, and Antigravity.",
         cta_start: "Launch Free Studio", cta_pro: "Unlock 2026 Pro Pack (¥99)",
         meta_themes: "Curated Editorial Palettes", meta_dpi: "Crisp CJK + Latin Typography", meta_license: "MIT MCP · 100% Local Privacy",
         studio_h2: "Interactive Editorial Deck & Chart Studio",
@@ -904,10 +1051,10 @@ editorial-doc-mcp --demo --out ./demo_output
         mcp_sub: "Automatic cross-platform CJK font discovery and zero-crash JSON-RPC 2.0 stdio transport."
       },
       zh: {
-        nav_studio: "在线工作台", nav_mcp: "MCP 开源接入", nav_ehs: "EHS 安全年终版", nav_pro: "2026 高定 Pro 包", nav_sponsor: "爱发电获取 Pro",
-        eyebrow: "EDITORIAL DOC MCP · v1.0",
+        nav_studio: "在线工作台", nav_mcp: "MCP 开源接入", nav_ehs: "EHS 安全版", nav_tax: "年终奖个税", nav_pro: "2026 Pro 包", nav_sponsor: "爱发电 Pro",
+        eyebrow: "EDITORIAL DOC MCP · v1.1",
         hero_title: "告别紫蓝 AI 模板，<br/>直出出版级 2026 年终汇报。",
-        hero_lead: "纯浏览器零登录，即时导出 300 DPI 杂志级数据图表（PNG）、16:9 现代编辑部风 PPTX 与带公式 Excel 台账；配套 MIT 开源 Python MCP Server，一行接入 Claude Code / Cursor / Antigravity。",
+        hero_lead: "纯浏览器零登录，即时导出 300 DPI 杂志级数据图表（含财务瀑布桥图 PNG）、16:9 现代编辑部风 PPTX 与带公式 Excel 台账；配套 MIT 开源 Python MCP Server，一行接入 Claude Code / Cursor / Antigravity。",
         cta_start: "立即免费生成", cta_pro: "¥99 解锁 2026 年终 Pro 全套",
         meta_themes: "现代出版色盘", meta_dpi: "中英混排零乱码", meta_license: "开源 MCP + 零后端隐私安全",
         studio_h2: "在线年终汇报与图表工作台",
@@ -936,6 +1083,7 @@ editorial-doc-mcp --demo --out ./demo_output
       $("fChartTitle").value = state.chartTitle;
       $("fSource").value = state.source;
       $("fRoadmap").value = state.roadmap;
+      $("wfHint").classList.toggle("show", state.chartType === "waterfall");
       renderDataRows();
       renderKpis();
       drawChart();
@@ -1204,6 +1352,115 @@ editorial-doc-mcp --demo --out ./demo_output
         ctx.fillStyle = th.muted;
         ctx.font = '400 24px "Inter", "Microsoft YaHei", sans-serif';
         ctx.fillText("总计 / TOTAL", cx, cy + 36);
+      } else if (state.chartType === "waterfall") {
+        const leftX = 120;
+        const rightX = W - 100;
+        const baseY = H - 185;
+        const topY = 310;
+        const plotH = baseY - topY;
+        const plotW = rightX - leftX;
+        const step = plotW / rows.length;
+        const barW = Math.min(126, step * 0.52);
+
+        let running = 0;
+        const items = rows.map((r, i) => {
+          const v = Number(r.value) || 0;
+          const isTotal = i === 0 || i === rows.length - 1;
+          if (isTotal) {
+            const totalVal = i === 0 ? v : (v === 0 ? running : v);
+            running = totalVal;
+            return { label: r.label, raw: v, bot: Math.min(0, totalVal), top: Math.max(0, totalVal), end: totalVal, col: th.ink, isTotal: true, disp: fmtVal(totalVal, state.unit) };
+          }
+          const start = running;
+          const end = running + v;
+          running = end;
+          const prefix = v > 0 ? "+" : "";
+          return {
+            label: r.label,
+            raw: v,
+            bot: Math.min(start, end),
+            top: Math.max(start, end),
+            end,
+            col: v >= 0 ? th.secondary : th.accent,
+            isTotal: false,
+            disp: prefix + fmtVal(v, state.unit)
+          };
+        });
+
+        const minY = Math.min(0, ...items.map((x) => x.bot));
+        const maxY = Math.max(1, ...items.map((x) => x.top)) * 1.15;
+        const span = Math.max(maxY - minY, 1);
+        const yOf = (val) => baseY - ((val - minY) / span) * plotH;
+
+        // Horizontal gridlines
+        for (let g = 0; g <= 4; g++) {
+          const gy = baseY - (plotH * g) / 4;
+          ctx.strokeStyle = th.hairline;
+          ctx.lineWidth = g === 0 ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(leftX, gy);
+          ctx.lineTo(rightX, gy);
+          ctx.stroke();
+        }
+
+        // Subtle legend top-right above plot
+        const legItems = [
+          { col: th.ink, text: "基期 / 期末汇总" },
+          { col: th.secondary, text: "正向增量" },
+          { col: th.accent, text: "负向抵扣" }
+        ];
+        let lx = rightX;
+        ctx.font = '500 22px "Inter", "Microsoft YaHei", sans-serif';
+        ctx.textBaseline = "middle";
+        for (let k = legItems.length - 1; k >= 0; k--) {
+          const tw = ctx.measureText(legItems[k].text).width;
+          lx -= tw;
+          ctx.fillStyle = th.muted;
+          ctx.textAlign = "left";
+          ctx.fillText(legItems[k].text, lx, 260);
+          lx -= 28;
+          ctx.fillStyle = legItems[k].col;
+          ctx.fillRect(lx, 250, 18, 18);
+          lx -= 28;
+        }
+
+        // Dashed bridge connector lines
+        ctx.save();
+        ctx.strokeStyle = th.subtle;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        for (let i = 0; i < items.length - 1; i++) {
+          const cx1 = leftX + i * step + step / 2;
+          const cx2 = leftX + (i + 1) * step + step / 2;
+          const cy = yOf(items[i].end);
+          ctx.beginPath();
+          ctx.moveTo(cx1 + barW / 2, cy);
+          ctx.lineTo(cx2 - barW / 2, cy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Bars + labels
+        items.forEach((it, i) => {
+          const cx = leftX + i * step + step / 2;
+          const yTop = yOf(it.top);
+          const yBot = yOf(it.bot);
+          const bh = Math.max(6, yBot - yTop);
+
+          ctx.fillStyle = it.col;
+          ctx.fillRect(cx - barW / 2, yTop, barW, bh);
+
+          ctx.fillStyle = it.isTotal ? th.ink : (it.raw >= 0 ? th.secondary : th.accent);
+          ctx.font = '700 25px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(it.disp, cx, yTop - 14);
+
+          ctx.fillStyle = th.ink;
+          ctx.font = (it.isTotal ? "700" : "500") + ' 23px "Inter", "Microsoft YaHei", sans-serif';
+          ctx.textBaseline = "top";
+          ctx.fillText(it.label, cx, baseY + 18, step - 14);
+        });
       }
 
       // Source footer
@@ -1231,9 +1488,34 @@ editorial-doc-mcp --demo --out ./demo_output
         state.chartTitle = $("fChartTitle").value;
         state.source = $("fSource").value;
         state.roadmap = $("fRoadmap").value;
+        $("wfHint").classList.toggle("show", state.chartType === "waterfall");
         drawChart();
       });
     });
+
+    // Demo Python output tab switcher
+    document.querySelectorAll("#demoTabs .demo-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#demoTabs .demo-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        $("demoPreviewImg").src = tab.dataset.src;
+        $("demoPreviewCap").textContent = tab.dataset.cap;
+      });
+    });
+
+    // Pro proof-sheet lightbox zoom
+    const lb = $("proofLightbox");
+    document.querySelectorAll(".proof-item[data-zoom-src]").forEach((card) => {
+      card.addEventListener("click", () => {
+        $("lightboxImg").src = card.dataset.zoomSrc;
+        $("lightboxCap").textContent = card.dataset.zoomCap || "";
+        lb.classList.add("open");
+      });
+    });
+    const closeLb = () => lb.classList.remove("open");
+    $("lightboxClose").addEventListener("click", closeLb);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 
     $("addRowBtn").addEventListener("click", () => {
       state.rows.push({ label: `新项目 ${state.rows.length + 1}`, value: 85, hi: false });
@@ -1331,6 +1613,38 @@ editorial-doc-mcp --demo --out ./demo_output
     $("btnXlsx").addEventListener("click", () => {
       if (typeof XLSX === "undefined") {
         setStatus("Excel 引擎加载中，请稍候重试");
+        return;
+      }
+      if (state.chartType === "waterfall") {
+        const aoa = [
+          [state.title],
+          [state.subtitle],
+          ["桥图步骤", `当期变动/基期 (${state.unit || "值"})`, `累计余额 (${state.unit || "值"})`, "分类"]
+        ];
+        state.rows.forEach((r, idx) => {
+          const isFirst = idx === 0;
+          const isLast = idx === state.rows.length - 1;
+          const kind = isFirst ? "基期" : (isLast ? "期末汇总" : (r.value >= 0 ? "正向增量" : "负向抵扣"));
+          aoa.push([r.label, Number(r.value) || 0, 0, kind]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        state.rows.forEach((r, idx) => {
+          const excelRow = 4 + idx;
+          if (idx === 0) {
+            ws[`C${excelRow}`] = { t: "n", f: `B${excelRow}` };
+          } else if (idx === state.rows.length - 1) {
+            ws[`B${excelRow}`] = { t: "n", f: `SUM(B4:B${excelRow - 1})` };
+            ws[`C${excelRow}`] = { t: "n", f: `B${excelRow}` };
+          } else {
+            ws[`C${excelRow}`] = { t: "n", f: `C${excelRow - 1}+B${excelRow}` };
+          }
+        });
+        ws["!ref"] = `A1:D${3 + state.rows.length}`;
+        ws["!cols"] = [{ wch: 24 }, { wch: 20 }, { wch: 20 }, { wch: 14 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "2026归因瀑布桥图");
+        XLSX.writeFile(wb, "2026_editorial_waterfall_bridge.xlsx");
+        setStatus("已导出带累计余额与汇总公式的瀑布图 Excel");
         return;
       }
       const aoa = [

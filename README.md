@@ -1,6 +1,7 @@
 # Editorial Doc MCP (`editorial-doc-mcp`)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-taibaosen-editorial-doc-mcp-4910a50a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-taibaosen-editorial-doc-mcp-4910a50a)
+[![taibaosen/editorial-doc-mcp MCP server](https://glama.ai/mcp/servers/taibaosen/editorial-doc-mcp/badges/score.svg)](https://glama.ai/mcp/servers/taibaosen/editorial-doc-mcp)
 
 **Publication-grade Chinese/English 300 DPI charts, 16:9 widescreen PowerPoint decks, executive Word reports, and formula-driven Excel workbooks via MCP & CLI — zero garbled CJK, zero purple AI-slop.**
 
@@ -86,9 +87,18 @@ This generates:
 
 ## Free Online Studio (Zero Backend)
 
-Try the live browser edition with zero installation or login — all exports run locally in your browser:
+Try the live browser edition with zero installation or login — all exports run locally in your browser (including interactive Waterfall Bridges, 300 DPI PNG, 16:9 PPTX, and live-formula Excel):
 
 👉 **[https://taibaosen.github.io/editorial-doc-mcp/](https://taibaosen.github.io/editorial-doc-mcp/)**
+
+## Inspect Online on Glama MCP Directory
+
+You can explore `editorial-doc-mcp` on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/taibaosen/editorial-doc-mcp) before installing it locally:
+
+- Browse all 5 exposed MCP tools and review the live quality score
+- Test the server online with [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![taibaosen/editorial-doc-mcp MCP server](https://glama.ai/mcp/servers/taibaosen/editorial-doc-mcp/badges/score.svg)](https://glama.ai/mcp/servers/taibaosen/editorial-doc-mcp)
 
 ---
 
