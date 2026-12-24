@@ -1,0 +1,11 @@
+.git
+.github
+.pytest_cache
+__pycache__
+*.pyc
+docs/
+tests/
+demo_output/
+dist/
+build/
+*.egg-info

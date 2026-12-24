@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.taibaosen/editorial-doc-mcp",
+  "title": "Editorial Doc MCP",
+  "description": "Publication-grade Chinese/English 300 DPI charts, 16:9 PPTX, executive DOCX & formula XLSX.",
+  "version": "1.2.0",
+  "repository": {
+    "url": "https://github.com/taibaosen/editorial-doc-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://taibaosen.github.io/editorial-doc-mcp/",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/taibaosen/editorial-doc-mcp:1.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
